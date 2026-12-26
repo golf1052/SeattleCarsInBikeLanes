@@ -7,9 +7,8 @@ namespace SeattleCarsInBikeLanes.Mobile.Core.Metadata;
 /// Reads and writes the EXIF the site cares about: when the photo was taken and where.
 /// </summary>
 /// <remarks>
-/// The server runs <c>exiftool -createdate</c> and <c>exiftool -gpsposition</c> over every upload.
-/// <c>CreateDate</c> is EXIF <c>DateTimeDigitized</c>, so that tag in particular has to be present
-/// or the server treats the report as having no date and the user is made to type one in.
+/// The server prefers EXIF <c>DateTimeDigitized</c> over <c>DateTimeOriginal</c>
+/// and checks XMP for missing capture time or GPS coordinates.
 /// </remarks>
 public static class PhotoExif
 {

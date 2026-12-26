@@ -33,10 +33,4 @@
     <ProjectReference Include="..\SeattleCarsInBikeLanes.Core\SeattleCarsInBikeLanes.Core.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <None Update="exiftool\exiftool.exe">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
-  </ItemGroup>
-
 </Project>

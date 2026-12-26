@@ -52,6 +52,20 @@ The Twitter and Threads redirects are still hardcoded to `https://localhost:7152
 would need the same treatment plus new redirect URIs registered in their developer consoles. Neither
 has a sign in entry point in the UI today.
 
+### Deploying the web app
+
+The web workflow builds and tests on Ubuntu and publishes a framework-dependent `linux-x64`
+package for the .NET 10 Linux App Service. Run the workflow on a feature branch to check the
+package without deploying. Only pushes and manual runs on `main` deploy to `seattle-carsinbikelanes-linux`.
+
+The GitHub `Production` environment is restricted to `main`. Its `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`
+and `AZURE_SUBSCRIPTION_ID` secrets select the federated deployment identity (Website Contributor
+on the app only). The app's separate managed identity needs Key Vault secret get/set, Cosmos DB
+data access, Azure Maps read access, blob read/write/delete and account-level blob delegation.
+
+Do not start a second copy against production storage during a host replacement.
+`InitialUploadPruner` and `ReportCleanupService` both start cleanup on application startup.
+
 ### Secrets List
 
 May or may not be up to date. Do a find all on "GetSecret" to confirm.

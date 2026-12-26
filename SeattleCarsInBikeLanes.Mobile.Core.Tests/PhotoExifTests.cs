@@ -25,8 +25,6 @@ public class PhotoExifTests
 
         PhotoExifData data = PhotoExif.Read(WriteCaptureMetadata(takenAt, null));
 
-        // The server runs exiftool -createdate, which is DateTimeDigitized, so all three timestamps
-        // are written and any of them reading back correctly means the tag survived.
         Assert.NotNull(data.TakenAt);
         Assert.Equal(takenAt.LocalDateTime, data.TakenAt!.Value);
     }
